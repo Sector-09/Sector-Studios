@@ -1,0 +1,15 @@
+<article class="project-card" data-reveal>
+  <a href="{{ project.url | url }}" class="project-card__link">
+    <div class="project-card__image">
+      <img src="{{ project.data.poster | url }}" alt="{{ project.data.posterAlt or project.data.title }}" loading="lazy">
+      <span class="project-card__view">VIEW PROJECT ↗</span>
+    </div>
+    <div class="project-card__meta">
+      <div>
+        <h2>{{ project.data.title }}</h2>
+        <p>{{ project.data.format }}{% if project.data.year %} · {{ project.data.year }}{% endif %}</p>
+      </div>
+      <span class="project-card__status">{{ project.data.status }}</span>
+    </div>
+  </a>
+</article>

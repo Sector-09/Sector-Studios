@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Films
+description: The Sector 09 film archive and selected productions.
+permalink: /films/index.html
+---
+<main>
+  <section class="page-hero section-pad">
+    <p class="eyebrow">01 / SECTOR 09 ARCHIVE</p>
+    <h1>Films<span class="title-period">.</span></h1>
+    <p class="page-intro">A collection of productions developed by Sector 09 and the creatives who bring them to life.</p>
+  </section>
+  <section class="page-content section-pad">
+    <div class="archive-top"><p class="eyebrow">{{ collections.projects.length }} PROJECTS</p><p class="eyebrow">SELECTED PRODUCTIONS</p></div>
+    <div class="project-grid archive-grid" data-stagger>
+      {% for project in collections.projects %}
+        {% include "partials/project-card.njk" %}
+      {% else %}
+        <p>Projects will appear here as they are added to the archive.</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>

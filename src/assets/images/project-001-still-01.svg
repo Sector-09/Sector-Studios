@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="STILL / 001">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#242b30"/><stop offset="1" stop-color="#756e65"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#c8c1b4" stop-opacity=".48"/><stop offset="1" stop-color="#c8c1b4" stop-opacity="0"/></radialGradient>
+  <pattern id="lines" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48L48 0" stroke="#fff" stroke-opacity=".07" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<circle cx="1080" cy="410" r="480" fill="url(#glow)"/>
+<path d="M0 760 C340 590 540 890 850 680 S1310 550 1600 690 V1000 H0Z" fill="#050505" opacity=".22"/>
+<path d="M90 90H1510V910H90Z" fill="none" stroke="#fff" stroke-opacity=".24"/>
+<path d="M120 120H1480V880H120Z" fill="url(#lines)"/>
+<circle cx="800" cy="500" r="190" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="800" cy="500" r="120" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+<path d="M800 250V750 M550 500H1050" stroke="#fff" stroke-opacity=".16"/>
+<text x="145" y="180" fill="#fff" opacity=".72" font-family="Arial,sans-serif" font-size="22" letter-spacing="8">SECTOR 09 / 001</text>
+<text x="145" y="820" fill="#fff" font-family="Georgia,serif" font-size="74">STILL / 001</text>
+<text x="1480" y="850" text-anchor="end" fill="#fff" opacity=".65" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">IMAGE PLACEHOLDER</text>
+</svg>

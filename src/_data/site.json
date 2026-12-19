@@ -1,0 +1,16 @@
+{
+  "name": "SECTOR 09",
+  "tagline": "Independent cinema. Collective vision.",
+  "description": "An independent collective working across film, image, sound, and design.",
+  "email": "",
+  "copyright": "SECTOR 09",
+  "socialLinks": [],
+  "navigation": [
+    { "label": "Films", "number": "01", "url": "/films/" },
+    { "label": "Collective", "number": "02", "url": "/collective/" },
+    { "label": "Departments", "number": "03", "url": "/departments/" },
+    { "label": "Journal", "number": "04", "url": "/journal/" },
+    { "label": "About", "number": "05", "url": "/about/" },
+    { "label": "Contact", "number": "06", "url": "/contact/" }
+  ]
+}

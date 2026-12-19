@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: Journal
+description: Notes, conversations and observations from Sector 09.
+permalink: /journal/index.html
+---
+<main class="interior-page journal-page">
+  <section class="page-hero section-pad">
+    <div class="page-hero__meta"><p class="eyebrow">04 / NOTES</p><p class="eyebrow">PROCESS / PEOPLE / PERSPECTIVE</p></div>
+    <h1 class="page-hero__title" data-hero-title>Journal<span class="title-period">.</span></h1>
+    <p class="page-intro">A record of the ideas, conversations and decisions that happen around the work — from early development to finished films.</p>
+  </section>
+
+  <section class="journal-directory section-pad">
+    <div class="directory-heading"><div><p class="eyebrow">FROM THE STUDIO</p><h2>Field notes<span class="title-period">.</span></h2></div><p class="eyebrow">{{ collections.journal.length }} ENTRIES</p></div>
+    {% if collections.journal.length %}
+      <div class="journal-grid" data-stagger>
+        {% for entry in collections.journal | reverse %}
+          <article class="journal-card">
+            <a href="{{ entry.url | url }}" class="journal-card__link">
+              {% if entry.data.cover %}<div class="journal-card__image"><img src="{{ entry.data.cover | url }}" alt="{{ entry.data.coverAlt or entry.data.title }}" loading="lazy"></div>{% else %}<div class="journal-card__image journal-card__image--type"><span>SECTOR<br>09</span></div>{% endif %}
+              <div class="journal-card__meta"><p class="eyebrow">{{ entry.data.category or 'STUDIO NOTE' }}{% if entry.data.date %} / {{ entry.data.date }}{% endif %}</p><span class="eyebrow">READ ↗</span></div>
+              <h3>{{ entry.data.title }}</h3><p>{{ entry.data.excerpt }}</p>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="journal-empty"><p class="eyebrow">NOTES WILL APPEAR HERE</p><h3>The work has a life<br><em>around the frame.</em></h3><p>Production diaries, conversations, announcements and observations will be collected here as they are published.</p></div>
+    {% endif %}
+  </section>
+</main>

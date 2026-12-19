@@ -1,0 +1,100 @@
+---
+layout: layouts/base.njk
+---
+<main class="project-page">
+  <section class="project-heading section-pad">
+    <div class="project-heading__top">
+      <p class="eyebrow">SECTOR 09 / {{ format or "PRODUCTION" }} / {{ year or "—" }}</p>
+      <p class="eyebrow">{{ status or "PROJECT" }}</p>
+    </div>
+    <h1 class="project-title" data-hero-title>{{ title }}</h1>
+    {% if logline %}<p class="project-logline">{{ logline }}</p>{% endif %}
+  </section>
+
+  <figure class="project-hero-image">
+    <img src="{{ hero | url }}" alt="{{ heroAlt or title }}" fetchpriority="high">
+    {% if heroCaption %}<figcaption>{{ heroCaption }}</figcaption>{% endif %}
+  </figure>
+
+  <section class="project-overview section-pad">
+    <div class="overview-label"><p class="eyebrow">PROJECT INFORMATION</p></div>
+    <div class="overview-content">
+      {% if synopsis %}<div class="synopsis"><h2>About the film</h2><p>{{ synopsis }}</p></div>{% endif %}
+      <dl class="project-facts">
+        <div><dt>Production</dt><dd>Sector 09</dd></div>
+        <div><dt>Format</dt><dd>{{ format or "—" }}</dd></div>
+        <div><dt>Year</dt><dd>{{ year or "—" }}</dd></div>
+        <div><dt>Status</dt><dd>{{ status or "—" }}</dd></div>
+        {% if runtime %}<div><dt>Runtime</dt><dd>{{ runtime }}</dd></div>{% endif %}
+        {% if director %}<div><dt>Direction</dt><dd>{{ director }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </section>
+
+  {% if trailerEmbed %}
+  <section class="project-media section-pad">
+    <div class="section-heading"><p class="eyebrow">TRAILER / PREVIEW</p><p class="eyebrow">{{ title }}</p></div>
+    <div class="video-frame">
+      <iframe src="{{ trailerEmbed }}" title="{{ title }} trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if gallery and gallery.length %}
+  <section class="project-gallery section-pad">
+    <div class="section-heading"><p class="eyebrow">SELECTED IMAGES</p><p class="eyebrow">{{ gallery.length }} STILLS</p></div>
+    <div class="gallery-grid">
+      {% for item in gallery %}
+      <figure><img src="{{ item.image | url }}" alt="{{ item.alt or title }}" loading="lazy">{% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}</figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if history and history.length %}
+  <section class="project-history section-pad">
+    <div class="section-heading"><p class="eyebrow">PROJECT HISTORY</p><p class="eyebrow">FROM DEVELOPMENT TO RELEASE</p></div>
+    <div class="history-list">
+      {% for item in history %}
+      <article class="history-item" data-reveal>
+        <p class="history-date">{{ item.date }}</p>
+        <div><h2>{{ item.phase }}</h2><p>{{ item.description }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if credits and credits.length %}
+  <section class="project-credits section-pad">
+    <div class="section-heading"><p class="eyebrow">PRODUCTION CREDITS</p><p class="eyebrow">SECTOR 09</p></div>
+    <div class="credits-list">
+      {% for credit in credits %}
+      <div><span>{{ credit.role }}</span><span>{{ credit.name }}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="project-watch section-pad">
+    <div class="section-heading"><p class="eyebrow">WHERE TO WATCH</p><p class="eyebrow">{{ releaseLabel or "AVAILABILITY" }}</p></div>
+    {% if watchUrl %}
+      <a class="watch-link" href="{{ watchUrl }}" target="_blank" rel="noopener noreferrer">{{ watchLabel or "WATCH THE FILM" }} <span>↗</span></a>
+      {% if availabilityNote %}<p class="availability-note">{{ availabilityNote }}</p>{% endif %}
+    {% else %}
+      <p class="availability-note">{{ availabilityNote or "Viewing information will be announced when available." }}</p>
+    {% endif %}
+  </section>
+
+  {% if content and content | trim %}
+  <section class="project-note section-pad">
+    <p class="eyebrow">PROJECT NOTE</p>
+    <div class="markdown-content">{{ content | safe }}</div>
+  </section>
+  {% endif %}
+
+  <section class="next-project section-pad">
+    <p class="eyebrow">EXPLORE THE ARCHIVE</p>
+    <a href="{{ '/films/' | url }}">BACK TO ALL FILMS ↗</a>
+  </section>
+</main>

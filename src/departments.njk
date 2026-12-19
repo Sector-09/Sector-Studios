@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: Departments
+description: The disciplines and creative practices represented across Sector 09.
+permalink: /departments/index.html
+---
+<main class="interior-page departments-page">
+  <section class="page-hero section-pad">
+    <div class="page-hero__meta"><p class="eyebrow">03 / DISCIPLINES</p><p class="eyebrow">PRACTICE / PROCESS / COLLABORATION</p></div>
+    <h1 class="page-hero__title" data-hero-title>Departments<span class="title-period">.</span></h1>
+    <p class="page-intro">A flexible structure for the practices behind each production. Departments can grow as new creatives and disciplines become part of the collective.</p>
+  </section>
+
+  <section class="department-directory section-pad">
+    <div class="directory-heading">
+      <div><p class="eyebrow">THE WORK, FROM EVERY ANGLE</p><h2>Creative practices<span class="title-period">.</span></h2></div>
+      <p class="eyebrow">{{ departments.length }} DEPARTMENTS</p>
+    </div>
+    <div class="department-grid">
+      {% for department in departments %}
+        {% set departmentMembers = collections.members | membersInDepartment(department.slug) %}
+        <article class="department-card" id="{{ department.slug }}" data-reveal>
+          <div class="department-card__top"><span class="eyebrow">{% if loop.index < 10 %}0{{ loop.index }}{% else %}{{ loop.index }}{% endif %}</span><span class="eyebrow">{{ departmentMembers.length }} {% if departmentMembers.length == 1 %}MEMBER{% else %}MEMBERS{% endif %}</span></div>
+          <h2>{{ department.name }}<span class="title-period">.</span></h2>
+          <p>{{ department.description }}</p>
+          {% if departmentMembers.length %}
+            <div class="department-card__members">
+              {% for member in departmentMembers %}<a href="{{ member.url | url }}">{{ member.data.name }} ↗</a>{% endfor %}
+            </div>
+          {% else %}
+            <p class="department-card__empty">A practice within the Sector 09 framework.</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="department-note section-pad"><p class="eyebrow">AN OPEN STRUCTURE / A CURATED COLLECTIVE</p><p>Departments describe the work being done, not a fixed hierarchy. A new creative practice can be added as the collective evolves.</p></section>
+</main>

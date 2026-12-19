@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+title: Contact Sector 09
+description: Contact Sector 09 for production inquiries and collaborations.
+permalink: /contact/index.html
+---
+<main class="interior-page contact-page">
+  <section class="page-hero section-pad">
+    <div class="page-hero__meta"><p class="eyebrow">06 / GET IN TOUCH</p><p class="eyebrow">PRODUCTION / COLLABORATION / GENERAL</p></div>
+    <h1 class="page-hero__title" data-hero-title>Contact<span class="title-period">.</span></h1>
+    <p class="page-intro">For production inquiries, creative partnerships and general correspondence.</p>
+  </section>
+  <section class="contact-panel section-pad">
+    <div><p class="eyebrow">START A CONVERSATION</p><h2>Good work begins<br><em>with a conversation.</em></h2></div>
+    <div class="contact-panel__details">
+      {% if site.email %}
+        <p class="eyebrow">GENERAL INQUIRIES</p><a class="contact-email" href="mailto:{{ site.email }}">{{ site.email }} ↗</a>
+      {% else %}
+        <p class="eyebrow">GENERAL INQUIRIES</p><p class="contact-pending">Contact details are being prepared. The email address can be added in the site settings.</p>
+      {% endif %}
+      {% if site.socialLinks and site.socialLinks.length %}
+        <div class="contact-socials">{% for social in site.socialLinks %}<a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }} ↗</a>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="contact-footnote section-pad"><p class="eyebrow">SECTOR 09 / INDEPENDENT FILM & CREATIVE COLLECTIVE</p><p>Sector 09 is a curated collective. Project-specific collaborations and inquiries are considered in relation to the work and the people involved.</p></section>
+</main>

@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<main class="journal-entry">
+  <div class="journal-entry__top section-pad"><a class="text-link" href="{{ '/journal/' | url }}">← BACK TO JOURNAL</a><p class="eyebrow">SECTOR 09 / {{ category or 'STUDIO NOTE' }}</p></div>
+  <header class="journal-entry__header section-pad">
+    <p class="eyebrow">{{ date or 'SECTOR 09 JOURNAL' }}</p>
+    <h1 data-hero-title>{{ title }}<span class="title-period">.</span></h1>
+    {% if excerpt %}<p>{{ excerpt }}</p>{% endif %}
+  </header>
+  {% if cover %}<figure class="journal-entry__cover"><img src="{{ cover | url }}" alt="{{ coverAlt or title }}"><figcaption class="eyebrow">{{ coverCaption or 'SECTOR 09 / JOURNAL' }}</figcaption></figure>{% endif %}
+  <article class="journal-entry__body section-pad"><div class="journal-entry__content">{{ content | safe }}</div></article>
+  <div class="member-profile__end section-pad"><p class="eyebrow">SECTOR 09 / JOURNAL</p><a href="{{ '/journal/' | url }}">BACK TO ALL NOTES ↗</a></div>
+</main>

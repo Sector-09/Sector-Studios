@@ -1,0 +1,23 @@
+SECTOR 09 — REPLACE YOUR GITHUB REPOSITORY CONTENTS
+
+This ZIP is prepared for the Sector 09 custom domain and GitHub Pages using GitHub Actions.
+
+IMPORTANT: Extract this ZIP first. Do not upload the ZIP file itself to GitHub.
+
+The extracted folder contains the website files at its top level, including the hidden .github folder. Copy the CONTENTS of the extracted folder into the ROOT of your existing GitHub repository. Do not put the files inside an extra folder.
+
+Before replacing files, keep a local backup of anything in the repository that you want to preserve. The package already includes the deploy workflow at .github/workflows/deploy.yml.
+
+After the replacement:
+1. Commit the changes to the repository's main branch.
+2. Open the repository's Actions tab.
+3. Open the latest "Build and deploy Sector 09" run.
+4. Confirm that "Verify the built site and its assets" and "Deploy website" both succeed.
+5. In Settings > Pages, keep the publishing source set to GitHub Actions and keep the custom domain configured there.
+6. Visit your configured custom domain and hard-refresh with Ctrl+Shift+R.
+
+Do not change your Namecheap DNS records as part of this repository replacement.
+
+The custom domain is configured in GitHub Settings > Pages. A CNAME file is not needed for this custom GitHub Actions deployment.
+
+To add films later, follow ADD-A-PROJECT.md. To replace placeholder artwork, use src/assets/images/ and follow src/assets/images/README.md.

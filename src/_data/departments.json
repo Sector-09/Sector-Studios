@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Direction",
+    "slug": "direction",
+    "description": "Creative leadership, performance, tone and the overall vision guiding a production."
+  },
+  {
+    "name": "Cinematography",
+    "slug": "cinematography",
+    "description": "Image-making, camera movement, lighting and the visual language of a film."
+  },
+  {
+    "name": "Production Design",
+    "slug": "production-design",
+    "description": "The physical world of a story: locations, objects, environments and visual detail."
+  },
+  {
+    "name": "Sound",
+    "slug": "sound",
+    "description": "Production sound, sound design, dialogue, atmosphere and the sonic character of a film."
+  },
+  {
+    "name": "Editing",
+    "slug": "editing",
+    "description": "Structure, rhythm, pacing and the assembly of images and sound into a finished work."
+  },
+  {
+    "name": "Writing",
+    "slug": "writing",
+    "description": "Story development, screenwriting, research and the construction of a film's ideas."
+  },
+  {
+    "name": "Photography",
+    "slug": "photography",
+    "description": "Still imagery, unit photography, portraiture and visual documentation."
+  }
+]

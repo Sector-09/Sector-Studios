@@ -7,13 +7,8 @@ module.exports = function (eleventyConfig) {
   // Rebuild when an asset changes during local development.
   eleventyConfig.addWatchTarget("src/assets");
 
-  // GitHub Pages project sites live at /REPOSITORY-NAME/.
-  // User/organization sites (owner.github.io) live at /.
-  // Set ELEVENTY_PATH_PREFIX="/" when using a custom domain on a project repo.
-  const repositoryName = (process.env.GITHUB_REPOSITORY || "").split("/")[1] || "";
-  const isUserOrOrgSite = repositoryName.endsWith(".github.io");
-  const pathPrefix = process.env.ELEVENTY_PATH_PREFIX ||
-    (repositoryName && !isUserOrOrgSite ? `/${repositoryName}/` : "/");
+  // Publish at the root of the custom domain.
+  const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
 
   eleventyConfig.addCollection("projects", (collectionApi) => {
     return collectionApi

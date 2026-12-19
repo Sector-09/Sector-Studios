@@ -1,0 +1,16 @@
+{
+  "name": "sector-09-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sector 09 multi-page film collective website",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

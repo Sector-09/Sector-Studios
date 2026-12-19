@@ -5,9 +5,19 @@
     "description": "Creative leadership, performance, tone and the overall vision guiding a production."
   },
   {
+    "name": "Production",
+    "slug": "production",
+    "description": "Producing, executive production, coordination and the development and realization of each production."
+  },
+  {
     "name": "Cinematography",
     "slug": "cinematography",
     "description": "Image-making, camera movement, lighting and the visual language of a film."
+  },
+  {
+    "name": "Performance",
+    "slug": "performance",
+    "description": "Acting, on-camera performance, character work and the interpretation of stories through performance."
   },
   {
     "name": "Production Design",

@@ -19,6 +19,7 @@ disciplines:
   - Writing
   - Acting
   - Photography
+  - Color & Finishing
 
 departmentSlugs:
   - direction
@@ -28,6 +29,7 @@ departmentSlugs:
   - writing
   - performance
   - photography
+  - color-finishing
 
 website: ""
 instagram: "https://www.instagram.com/jordinos_studio/"

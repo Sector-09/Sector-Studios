@@ -24,7 +24,7 @@ departmentSlugs:
   - performance
   - photography
 website: ""
-instagram: ""
+instagram: "https://www.instagram.com/jordinos_studio/"
 vimeo: ""
 credits: []
 ---

@@ -44,4 +44,9 @@
     "slug": "photography",
     "description": "Still imagery, unit photography, portraiture and visual documentation."
   }
+  {
+  "name": "Color & Finishing",
+  "slug": "color-finishing",
+  "description": "Color grading, finishing and the final visual consistency of a production."
+}
 ]

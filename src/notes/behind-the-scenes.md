@@ -7,7 +7,7 @@ title: "New Beginnings"
 date: "2026-12-19"
 category: "PRODUCTION NOTE"
 excerpt: "A new studio starting off strong."
-cover: "/assets/images/journal/entry-cover.jpg"
+cover: "/assets/images/journal/IMG_5993.jpeg"
 coverAlt: "Description of the journal cover image"
 coverCaption: "SECTOR 09 / JOURNAL"
 ---

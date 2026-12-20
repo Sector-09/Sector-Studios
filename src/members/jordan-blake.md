@@ -17,12 +17,16 @@ disciplines:
   - Executive Producing
   - Acting
   - Photography
+  - Writing
+  - Editing
 departmentSlugs:
   - direction
   - cinematography
   - production
   - performance
   - photography
+  - writing
+  - editing
 website: ""
 instagram: "https://www.instagram.com/jordinos_studio/"
 vimeo: ""

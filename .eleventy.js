@@ -1,5 +1,8 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({
+  "src/sitemap.xml": "sitemap.xml"
+});
   eleventyConfig.addWatchTarget("src/assets");
 
   eleventyConfig.addCollection("projects", (api) =>

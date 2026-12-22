@@ -136,7 +136,7 @@ function renderForm(profile) {
         <section class="form-section">
           <div class="form-section-head"><div><h3>Selected credits</h3><p>Optional projects and the member's role on each one.</p></div><span class="tiny-label">05 / 05</span></div>
           <div class="credits-list" id="credits-list">${credits.length ? credits.map(creditRow).join("") : ""}</div>
-          <button type="button" class="button secondary" id="add-credit" style="margin-top:10px">+ Add credit</button>
+          <button type="button" class="button secondary add-credit" id="add-credit">+ Add credit</button>
         </section>
         <section class="form-section">
           <div class="form-section-head"><div><h3>Publication settings</h3><p>New profiles default to draft in both places.</p></div></div>

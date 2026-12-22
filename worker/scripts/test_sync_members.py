@@ -53,6 +53,8 @@ unfinished placeholder
         self.assertEqual(plan.skipped, ["myavasquez"])
         self.assertEqual(len(plan.statements), 6)
         self.assertIn("member-jordan-blake", plan.statements[1]["params"])
+        self.assertIn("sync_source = 'github'", plan.statements[0]["sql"])
+        self.assertIn("sync_source", plan.statements[1]["sql"])
 
     def test_unknown_department_fails_closed(self):
         self.write_profile("jordan-blake.md", """---

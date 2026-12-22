@@ -22,6 +22,7 @@ A slug is a short lowercase URL-safe identifier. Use `alex-rivera`, not a full s
 ## 3. Fill in the profile fields
 
 - `slug`: unique lowercase identifier; should match the filename.
+- `siteStatus`: controls visibility on the static website. Use `draft` while preparing the profile and `published` only after the member approves the public profile. New templates default to `draft`. Existing legacy profiles without this field remain visible until explicitly changed.
 - `apiStatus`: controls synchronization to the public Cloudflare Members API. Keep it `draft` while the profile is being prepared; change it to `published` only after the profile is approved for public API display. If the field is missing, the sync treats the profile as a draft.
 - `name`: public display name approved by the member.
 - `role`: a concise main role, such as `Director & Writer`.

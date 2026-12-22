@@ -14,7 +14,7 @@ module.exports = function (eleventyConfig) {
     api.getFilteredByTag("member")
       // New profiles default to draft. Profiles without siteStatus retain
       // their existing visibility so unfinished legacy files are not changed.
-      .filter((member) => member.data.siteStatus !== "draft")
+      .filter((member) => !member.data.siteStatus || member.data.siteStatus === "published")
       .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
   );
 

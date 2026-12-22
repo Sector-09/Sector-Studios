@@ -64,36 +64,25 @@ npm.cmd install
 npx.cmd wrangler login
 ```
 
-### 3. Store the Worker secrets
+### 3. Store the GitHub token and deploy the fail-closed Worker
 
-Still inside `admin`, run each command. Wrangler will prompt for the value; enter it at the prompt rather than putting it in the command itself.
+Still inside `admin`, store the fine-grained token:
 
 ```powershell
 npx.cmd wrangler secret put GITHUB_TOKEN
-npx.cmd wrangler secret put TEAM_DOMAIN
-npx.cmd wrangler secret put POLICY_AUD
-npx.cmd wrangler secret put ADMIN_EMAILS
 ```
 
-Values:
-- `GITHUB_TOKEN`: the fine-grained GitHub token from step 1.
-- `TEAM_DOMAIN`: your Cloudflare Zero Trust team domain, such as `https://your-team.cloudflareaccess.com`.
-- `POLICY_AUD`: the Application Audience (AUD) tag for this specific Access application.
-- `ADMIN_EMAILS`: comma-separated email addresses allowed to administer Sector 09. Each address must also be allowed by the Cloudflare Access policy.
+Wrangler prompts for the value. Enter it at the prompt rather than placing it in the command itself.
 
-The last three values are obtained from the Cloudflare Zero Trust setup in step 5 below. It is okay to deploy once with the secrets not yet set: the Worker will remain unavailable and fail closed. A more straightforward sequence is to deploy after Access has been prepared, then set all four secrets and deploy again.
-
-### 4. Deploy the separate Worker
-
-From the `admin` directory:
+Deploy the Worker to create the custom domain and its DNS record:
 
 ```powershell
 npx.cmd wrangler deploy
 ```
 
-The custom domain in `wrangler.toml` is `admin.sector09studios.com`. The existing `sector09studios.com` website and `api.sector09studios.com` public API are separate and should not be changed.
+At this point the dashboard remains unavailable because the Access settings have not yet been configured. The Worker fails closed and does not serve the admin interface.
 
-### 5. Create the Cloudflare Access application
+### 4. Create the Cloudflare Access application
 
 In Cloudflare Zero Trust:
 
@@ -106,7 +95,26 @@ In Cloudflare Zero Trust:
 7. Open the application's Additional settings and copy its Application Audience (AUD) tag.
 8. In Zero Trust settings, find the team domain shown for your account.
 
-Cloudflare Access must protect the hostname before the dashboard is used. Then set the four Worker secrets from step 3 (TEAM_DOMAIN, POLICY_AUD, ADMIN_EMAILS, GITHUB_TOKEN) and redeploy.
+### 5. Finish the Worker authentication settings
+
+Back in PowerShell, still inside `admin`, set the remaining three secrets:
+
+```powershell
+npx.cmd wrangler secret put TEAM_DOMAIN
+npx.cmd wrangler secret put POLICY_AUD
+npx.cmd wrangler secret put ADMIN_EMAILS
+```
+
+Values:
+- `TEAM_DOMAIN`: your Cloudflare Zero Trust team domain, such as `https://your-team.cloudflareaccess.com`.
+- `POLICY_AUD`: the Application Audience (AUD) tag for the Access application you just created.
+- `ADMIN_EMAILS`: comma-separated email addresses allowed to administer Sector 09. Every address must also be allowed by the Cloudflare Access policy.
+
+Deploy once more after configuring the secrets:
+
+```powershell
+npx.cmd wrangler deploy
+```
 
 The Worker applies its own issuer, audience, signature and email-allowlist checks as a second layer. If the Access application is deleted and recreated, obtain the new AUD tag and update the `POLICY_AUD` secret.
 

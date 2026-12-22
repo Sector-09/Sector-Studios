@@ -47,7 +47,7 @@ Commit both the new portrait image and Markdown profile to `main`. GitHub Action
 
 The separate Cloudflare sync only imports profiles with `apiStatus: published`. It updates existing D1 records by slug, refreshes department/credit links, and hides records that are no longer published. Draft profiles are not imported into the public Members API.
 
-**Important:** `apiStatus` currently controls the Cloudflare API sync only. The existing Eleventy static collection still uses the `member` tag, so this field does not independently hide a draft from the static website.
+**Publication behavior:** `siteStatus: draft` keeps a new member out of the public Collective directory, Departments page and generated member page. `apiStatus: draft` keeps that member out of the public Cloudflare Members API. These two statuses are independent. For older profiles without `siteStatus`, the site preserves their existing visibility until the field is explicitly set.
 
 ## Privacy and credits
 

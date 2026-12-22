@@ -320,6 +320,16 @@ export default {
       if (request.method !== "GET" && request.method !== "POST") {
         return json({ error: "Method not allowed" }, 405);
       }
+      if (request.method === "POST") {
+        const origin = request.headers.get("Origin");
+        if (origin !== url.origin) {
+          return json({ error: "Cross-origin requests are not allowed." }, 403);
+        }
+        const declaredLength = Number(request.headers.get("Content-Length") || 0);
+        if (declaredLength > 60000) {
+          return json({ error: "The profile submission is too large." }, 413);
+        }
+      }
       try {
         return await handleApi(request, env, identity.email);
       } catch (error) {

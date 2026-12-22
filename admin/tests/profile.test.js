@@ -44,6 +44,14 @@ test("rejects HTML in a biography", () => {
   assert.throws(() => normalizeProfile({ ...valid, bio: "<script>alert(1)</script>" }, departments), /HTML/);
 });
 
+test("rejects template syntax in a biography", () => {
+  assert.throws(() => normalizeProfile({ ...valid, bio: "Hello {{ secret }}" }, departments), /template syntax/);
+});
+
+test("rejects unsafe portrait paths", () => {
+  assert.throws(() => normalizeProfile({ ...valid, portrait: "/assets/../private.jpg" }, departments), /safe, site-relative/);
+});
+
 test("creates a markdown profile with both publication states", () => {
   const normalized = normalizeProfile(valid, departments);
   const markdown = serializeMemberMarkdown(null, normalized, "create");

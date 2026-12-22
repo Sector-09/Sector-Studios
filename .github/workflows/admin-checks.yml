@@ -1,0 +1,61 @@
+name: Check Sector 09 member admin
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "admin/**"
+      - ".eleventy.js"
+      - "src/members/**/*.md"
+      - "src/members/*.11tydata.js"
+      - "templates/member-template.md"
+      - "ADD-A-MEMBER.md"
+      - ".github/workflows/admin-checks.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "admin/**"
+      - ".eleventy.js"
+      - "src/members/**/*.md"
+      - "src/members/*.11tydata.js"
+      - "templates/member-template.md"
+      - "ADD-A-MEMBER.md"
+      - ".github/workflows/admin-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install admin dependencies
+        working-directory: admin
+        run: npm install --no-audit --no-fund
+
+      - name: Test admin profile validation and Markdown serialization
+        working-directory: admin
+        run: npm test
+
+      - name: Check admin JavaScript syntax
+        run: |
+          node --check admin/src/index.js
+          node --check admin/src/profile.js
+          node --check admin/public/admin.js
+
+      - name: Install website dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build public website
+        run: npm run build
+
+      - name: Verify public website output
+        run: npm run verify:build

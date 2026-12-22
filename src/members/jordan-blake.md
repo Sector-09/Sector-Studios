@@ -4,6 +4,7 @@ tags:
   - member
 permalink: "/collective/{{ slug }}/index.html"
 slug: "jordan-blake"
+siteStatus: published
 apiStatus: published
 order: 1
 name: "Jordan Blake"

@@ -71,6 +71,14 @@ python worker/scripts/sync_members.py --dry-run
 
 To actually sync from a trusted local environment, set the three environment variables securely and run `python worker/scripts/sync_members.py --apply`. Do not paste tokens into terminal commands or chat history.
 
+## Private member administration
+
+A separate Worker in `admin/` serves `https://admin.sector09studios.com`. It is designed to sit behind Cloudflare Access and independently verifies the Access JWT issuer, application audience, signature and administrator email allowlist. It uses a GitHub fine-grained token stored as a Worker secret to create a branch and pull request for each proposed member change.
+
+The admin dashboard does not write directly to D1 or merge to `main`. The Markdown member files remain the source of truth. Website visibility is controlled by `siteStatus`; public API synchronization is controlled independently by `apiStatus`. New template profiles default to draft on both outputs. Legacy member files without `siteStatus` retain their existing static-site visibility until explicitly changed.
+
+See `admin/README.md` for deployment, Cloudflare Access, GitHub token permissions and the review workflow. The public API Worker described above is unchanged by the private admin deployment.
+
 ## Security boundaries
 
 - No secrets, private keys, Apple certificates, or API credentials belong in this repository.

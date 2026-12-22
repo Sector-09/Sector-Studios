@@ -22,6 +22,7 @@ A slug is a short lowercase URL-safe identifier. Use `alex-rivera`, not a full s
 ## 3. Fill in the profile fields
 
 - `slug`: unique lowercase identifier; should match the filename.
+- `siteStatus`: controls visibility on the static website. Use `draft` while preparing the profile and `published` only after the member approves the public profile. New templates default to `draft`. Existing legacy profiles without this field remain visible until explicitly changed.
 - `apiStatus`: controls synchronization to the public Cloudflare Members API. Keep it `draft` while the profile is being prepared; change it to `published` only after the profile is approved for public API display. If the field is missing, the sync treats the profile as a draft.
 - `name`: public display name approved by the member.
 - `role`: a concise main role, such as `Director & Writer`.
@@ -40,13 +41,13 @@ Use the department's `slug`, not its display name. Existing slugs are listed in 
 
 A member can belong to multiple departments. Add the matching slugs under `departmentSlugs` and the display labels under `disciplines`.
 
-## 5. Publish
+## 5. Review and publish
 
-Commit both the new portrait image and Markdown profile to `main`. GitHub Actions rebuilds the site. The profile appears in the Collective directory automatically and gets its own page at `/collective/<slug>/`.
+Commit both the new portrait image and Markdown profile to a feature branch and open a pull request to `main`. Review the profile, portrait permission, credits and publication states before merging. GitHub Actions rebuilds the site after merge. A profile with `siteStatus: published` appears in the Collective directory and gets its own page at `/collective/<slug>/`.
 
 The separate Cloudflare sync only imports profiles with `apiStatus: published`. It updates existing D1 records by slug, refreshes department/credit links, and hides records that are no longer published. Draft profiles are not imported into the public Members API.
 
-**Important:** `apiStatus` currently controls the Cloudflare API sync only. The existing Eleventy static collection still uses the `member` tag, so this field does not independently hide a draft from the static website.
+**Publication behavior:** `siteStatus: draft` keeps a new member out of the public Collective directory, Departments page and generated member page. `apiStatus: draft` keeps that member out of the public Cloudflare Members API. These two statuses are independent. For older profiles without `siteStatus`, the site preserves their existing visibility until the field is explicitly set.
 
 ## Privacy and credits
 

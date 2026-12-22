@@ -1,0 +1,48 @@
+name: Sync published member profiles to Cloudflare D1
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/members/**/*.md"
+      - "src/_data/departments.json"
+      - "worker/scripts/sync_members.py"
+      - "worker/scripts/test_sync_members.py"
+      - ".github/workflows/sync-members.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sector09-member-d1-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-members:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install sync dependency
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+
+      - name: Test synchronization logic
+        run: python -m unittest discover -s worker/scripts -p 'test_*.py' -v
+
+      - name: Validate member profiles (dry run)
+        run: python worker/scripts/sync_members.py --dry-run
+
+      - name: Synchronize published profiles to production D1
+        run: python worker/scripts/sync_members.py --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ vars.CLOUDFLARE_D1_DATABASE_ID }}

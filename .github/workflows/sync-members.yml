@@ -9,6 +9,14 @@ on:
       - "worker/scripts/sync_members.py"
       - "worker/scripts/test_sync_members.py"
       - ".github/workflows/sync-members.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "src/members/**/*.md"
+      - "src/_data/departments.json"
+      - "worker/scripts/sync_members.py"
+      - "worker/scripts/test_sync_members.py"
+      - ".github/workflows/sync-members.yml"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +37,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
 
       - name: Install sync dependency
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
@@ -41,6 +48,7 @@ jobs:
         run: python worker/scripts/sync_members.py --dry-run
 
       - name: Synchronize published profiles to production D1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: python worker/scripts/sync_members.py --apply
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

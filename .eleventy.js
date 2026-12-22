@@ -12,6 +12,9 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addCollection("members", (api) =>
     api.getFilteredByTag("member")
+      // New profiles default to draft. Profiles without siteStatus retain
+      // their existing visibility so unfinished legacy files are not changed.
+      .filter((member) => member.data.siteStatus !== "draft")
       .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
   );
 

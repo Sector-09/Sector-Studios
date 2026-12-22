@@ -1,5 +1,4 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import { parse } from "yaml";
 import {
   normalizeProfile,
   parseMemberMarkdown,
@@ -168,13 +167,6 @@ async function listMembers(env) {
 
   profiles.sort((a, b) => a.name.localeCompare(b.name));
   return { profiles, warnings };
-}
-
-function safeJson(value, maxLength = 30000) {
-  if (typeof value !== "string" || value.length > maxLength) {
-    throw new Error("The request contains a field that is too long or is not text.");
-  }
-  return value;
 }
 
 async function createProposal(env, request) {

@@ -19,7 +19,7 @@ The admin app is separate from the public website and the public `sector09-api` 
 - Creates a branch and pull request; an administrator reviews and merges the proposal.
 - The existing GitHub Actions workflows build the website and sync published API profiles after merge.
 
-New profiles default to `siteStatus: draft` and `apiStatus: draft`. Both can be published independently. The static Eleventy member collection excludes profiles marked `siteStatus: draft`. Existing legacy profiles with no `siteStatus` keep their current website visibility until explicitly changed. In particular, the unfinished `src/members/myavasquez.md` file is not edited or rewritten by this admin feature.
+New profiles default to `siteStatus: draft` and `apiStatus: draft`. Both can be published independently. Draft profiles are excluded from Eleventy collections and their individual profile permalink is set to `false`, so no public detail page is generated. Existing legacy profiles with no `siteStatus` keep their current website visibility and route until explicitly changed. In particular, the unfinished `src/members/myavasquez.md` file is not edited or rewritten by this admin feature.
 
 ## Security model
 

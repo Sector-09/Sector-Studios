@@ -4,6 +4,7 @@ tags:
   - member
 permalink: "/collective/{{ slug }}/index.html"
 slug: "member-slug"
+apiStatus: draft
 order: 10
 name: "Full Name"
 description: "A short description of Full Name and their creative practice."

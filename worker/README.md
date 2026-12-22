@@ -41,7 +41,9 @@ Do not change the apex or `www` GitHub Pages DNS records when working on the API
 
 ## GitHub-to-D1 member synchronization
 
-The Markdown profiles in `src/members/` are the source of truth for member content. A separate GitHub Actions workflow synchronizes only profiles explicitly marked with `apiStatus: published` in YAML front matter. Missing or other values are treated as drafts. Draft profiles are skipped; records that are no longer published are made inactive/private in D1 rather than deleted.
+The Markdown profiles in `src/members/` are the source of truth for member content. A separate GitHub Actions workflow synchronizes only profiles explicitly marked with `apiStatus: published` in YAML front matter. Missing or other values are treated as drafts. Draft profiles are skipped; records previously managed by this GitHub sync that are no longer published are made inactive/private in D1 rather than deleted.
+
+**Safety boundary:** D1 members carry a `sync_source` value. The automatic unpublish step changes only rows with `sync_source = 'github'`; manually managed D1 member records are not changed by the GitHub workflow. Existing rows default to `manual`.
 
 The workflow is triggered by changes to member Markdown files or the department source data on `main`, and can also be run manually. It does not deploy the Worker or alter the Eleventy design.
 

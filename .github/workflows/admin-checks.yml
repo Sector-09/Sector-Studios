@@ -17,6 +17,7 @@ on:
       - "admin/**"
       - ".eleventy.js"
       - "src/members/**/*.md"
+      - "src/members/*.11tydata.js"
       - "templates/member-template.md"
       - "ADD-A-MEMBER.md"
       - ".github/workflows/admin-checks.yml"

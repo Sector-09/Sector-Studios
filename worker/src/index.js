@@ -105,6 +105,7 @@ export default {
             id,
             slug,
             display_name,
+            description,
             public_role,
             bio,
             portrait_url,

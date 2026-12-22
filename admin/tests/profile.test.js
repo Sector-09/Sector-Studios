@@ -45,7 +45,7 @@ test("rejects HTML in a biography", () => {
 });
 
 test("rejects template syntax in a biography", () => {
-  assert.throws(() => normalizeProfile({ ...valid, bio: "Hello {{ secret }}" }, departments), /template syntax/);
+  assert.throws(() => normalizeProfile({ ...valid, bio: "This is longer text containing {{ secret }}." }, departments), /template syntax/);
 });
 
 test("rejects unsafe portrait paths", () => {

@@ -114,6 +114,7 @@ button { color: inherit; }
 .status-box p { margin: 0 0 9px; color: var(--muted); font: 9px var(--mono); letter-spacing: .11em; }
 .status-box small { display: block; margin-top: 8px; color: var(--dim); font-size: 9px; }
 .credits-list { display: grid; gap: 9px; }
+.add-credit { margin-top: 10px; }
 .credit-row { display: grid; grid-template-columns: 1.2fr 1fr 85px 1.2fr 34px; gap: 7px; }
 .credit-row input { min-width: 0; }
 .credit-remove { border: 1px solid var(--line); background: transparent; color: var(--danger); cursor: pointer; }

@@ -57,8 +57,8 @@ export function normalizeProfile(input, departments) {
   if (bio.length < 20) throw new Error("Add a biography of at least 20 characters.");
 
   // Bios are intended as plain editorial text, not executable HTML.
-  if (/<\/?[a-z][^>]*>/i.test(bio)) {
-    throw new Error("HTML is not accepted in biographies. Use plain text and paragraph breaks.");
+  if (/<\/?[a-z][^>]*>|{{|}}|{%|%}/i.test(bio)) {
+    throw new Error("HTML and template syntax are not accepted in biographies. Use plain text and paragraph breaks.");
   }
 
   const departmentSlugs = Array.isArray(input.departmentSlugs)
@@ -76,8 +76,8 @@ export function normalizeProfile(input, departments) {
   }
 
   const portrait = text(input.portrait || "/assets/images/member-placeholder.svg", "Portrait path", 300);
-  if (portrait && !portrait.startsWith("/assets/")) {
-    throw new Error("Portrait must be a website path beginning with /assets/.");
+  if (portrait && (!/^\/assets\/[A-Za-z0-9._/-]+$/.test(portrait) || portrait.split("/").includes(".."))) {
+    throw new Error("Portrait must be a safe, site-relative /assets/ path.");
   }
 
   const creditsInput = input.credits == null ? [] : input.credits;

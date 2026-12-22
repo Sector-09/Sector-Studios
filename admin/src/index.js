@@ -81,6 +81,7 @@ async function githubRequest(env, path, options = {}) {
       "Accept": "application/vnd.github+json",
       "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
       "X-GitHub-Api-Version": GITHUB_API_VERSION,
+      "User-Agent": "Sector09Admin/1.0",
       "Content-Type": "application/json",
       ...(options.headers || {})
     }

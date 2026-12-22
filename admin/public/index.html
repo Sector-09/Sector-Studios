@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151614">
+  <meta name="description" content="Private member administration for Sector 09.">
+  <title>Member Administration — Sector 09</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Sector 09 administration home">
+        <span class="brand-mark">S<span>/</span>09</span>
+        <span class="brand-label">SECTOR 09<br><small>STUDIOS / ADMIN</small></span>
+      </a>
+      <div class="sidebar-rule"></div>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#members"><span class="nav-symbol">01</span> Members</a>
+      <a class="nav-item" href="#workflow"><span class="nav-symbol">02</span> Publishing workflow</a>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>PRIVATE WORKSPACE</span>
+        <small>ACCESS CONTROLLED</small>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="crumb"><span>SECTOR 09</span><span class="slash">/</span><strong>ADMINISTRATION</strong></div>
+        <div class="account"><span class="account-dot"></span><span id="account-email">Checking identity…</span></div>
+      </header>
+      <section id="app" class="content" aria-live="polite">
+        <div class="loading-state"><span class="loader"></span><p>Opening private workspace…</p></div>
+      </section>
+      <footer class="app-footer">
+        <span>SECTOR 09 / INTERNAL USE</span>
+        <span>PROFILE CHANGES REQUIRE REVIEW BEFORE PUBLICATION</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

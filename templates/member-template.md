@@ -4,6 +4,7 @@ tags:
   - member
 permalink: "/collective/{{ slug }}/index.html"
 slug: "member-slug"
+siteStatus: draft
 apiStatus: draft
 order: 10
 name: "Full Name"

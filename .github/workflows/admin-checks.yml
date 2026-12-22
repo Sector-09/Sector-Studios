@@ -7,6 +7,7 @@ on:
       - "admin/**"
       - ".eleventy.js"
       - "src/members/**/*.md"
+      - "src/members/*.11tydata.js"
       - "templates/member-template.md"
       - "ADD-A-MEMBER.md"
       - ".github/workflows/admin-checks.yml"
@@ -39,9 +40,15 @@ jobs:
         working-directory: admin
         run: npm install --no-audit --no-fund
 
-      - name: Test profile validation and Markdown serialization
+      - name: Test admin profile validation and Markdown serialization
         working-directory: admin
         run: npm test
+
+      - name: Check admin JavaScript syntax
+        run: |
+          node --check admin/src/index.js
+          node --check admin/src/profile.js
+          node --check admin/public/admin.js
 
       - name: Install website dependencies
         run: npm install --no-audit --no-fund

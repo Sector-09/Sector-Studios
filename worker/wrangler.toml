@@ -2,13 +2,11 @@ name = "sector09-api"
 main = "src/index.js"
 compatibility_date = "2026-12-21"
 
-# After creating the Cloudflare Worker and verifying the domain is on the
-# same Cloudflare account, this custom domain maps api.sector09studios.com
-# directly to the Worker. Do not change the website's existing GitHub Pages
-# DNS records when adding this separate API subdomain.
 [[routes]]
 pattern = "api.sector09studios.com"
 custom_domain = true
 
-# D1 binding will be added after the database is created. Do not paste
-# credentials or certificate private keys into this file.
+[[d1_databases]]
+binding = "DB"
+database_name = "sector09-database"
+database_id = "9144bff2-bc5a-4976-8b8b-efa5c41a1444"

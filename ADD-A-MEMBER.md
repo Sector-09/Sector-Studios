@@ -41,9 +41,9 @@ Use the department's `slug`, not its display name. Existing slugs are listed in 
 
 A member can belong to multiple departments. Add the matching slugs under `departmentSlugs` and the display labels under `disciplines`.
 
-## 5. Publish
+## 5. Review and publish
 
-Commit both the new portrait image and Markdown profile to `main`. GitHub Actions rebuilds the site. The profile appears in the Collective directory automatically and gets its own page at `/collective/<slug>/`.
+Commit both the new portrait image and Markdown profile to a feature branch and open a pull request to `main`. Review the profile, portrait permission, credits and publication states before merging. GitHub Actions rebuilds the site after merge. A profile with `siteStatus: published` appears in the Collective directory and gets its own page at `/collective/<slug>/`.
 
 The separate Cloudflare sync only imports profiles with `apiStatus: published`. It updates existing D1 records by slug, refreshes department/credit links, and hides records that are no longer published. Draft profiles are not imported into the public Members API.
 

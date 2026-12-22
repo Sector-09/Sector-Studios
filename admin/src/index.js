@@ -261,6 +261,28 @@ async function createProposal(env, request) {
   };
 }
 
+async function requestBodyExceedsLimit(request, limitBytes) {
+  const body = request.clone().body;
+  if (!body) return false;
+
+  const reader = body.getReader();
+  let bytesRead = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return false;
+      bytesRead += value.byteLength;
+      if (bytesRead > limitBytes) {
+        await reader.cancel();
+        return true;
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 async function handleApi(request, env, email) {
   const url = new URL(request.url);
 
@@ -318,8 +340,12 @@ export default {
         if (origin !== url.origin) {
           return json({ error: "Cross-origin requests are not allowed." }, 403);
         }
+        const contentType = request.headers.get("Content-Type") || "";
+        if (!contentType.toLowerCase().startsWith("application/json")) {
+          return json({ error: "Admin profile submissions must use application/json." }, 415);
+        }
         const declaredLength = Number(request.headers.get("Content-Length") || 0);
-        if (declaredLength > 60000) {
+        if (declaredLength > 60000 || await requestBodyExceedsLimit(request, 60000)) {
           return json({ error: "The profile submission is too large." }, 413);
         }
       }

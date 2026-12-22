@@ -62,7 +62,7 @@ The sync script uses Cloudflare's D1 REST API with parameterized statements. The
 The sync script requires Python 3.12+ and PyYAML:
 
 ```bash
-python -m pip install PyYAML==6.0.2
+python -m pip install PyYAML==6.0.3
 python -m unittest discover -s worker/scripts -p 'test_*.py' -v
 python worker/scripts/sync_members.py --dry-run
 ```

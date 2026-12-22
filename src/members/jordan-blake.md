@@ -4,6 +4,7 @@ tags:
   - member
 permalink: "/collective/{{ slug }}/index.html"
 slug: "jordan-blake"
+apiStatus: published
 order: 1
 name: "Jordan Blake"
 description: "Founder of Sector 09, working across direction, cinematography, producing, photography and acting."

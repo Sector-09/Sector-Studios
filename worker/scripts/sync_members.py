@@ -202,13 +202,15 @@ def build_sync_plan(
     placeholders = ", ".join("?" for _ in published_slugs)
 
     statements: list[dict[str, Any]] = []
-    # Any D1 member not explicitly published in the repository becomes private.
-    # Rows are retained so related records and history are not deleted.
+    # Only profiles previously imported by this GitHub sync are eligible for
+    # automatic hiding. Manually managed D1 records are left untouched.
     statements.append(statement(
         f"""UPDATE members
             SET status = 'inactive', is_public = 0,
                 updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-            WHERE is_public = 1 AND slug NOT IN ({placeholders})""",
+            WHERE sync_source = 'github'
+              AND is_public = 1
+              AND slug NOT IN ({placeholders})""",
         published_slugs,
     ))
 
@@ -219,8 +221,9 @@ def build_sync_plan(
             """INSERT INTO members (
                  id, slug, display_name, description, public_role, bio,
                  portrait_url, portrait_alt, location, website_url,
-                 instagram_url, vimeo_url, status, is_public, sort_order
-               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?)
+                 instagram_url, vimeo_url, status, is_public, sort_order,
+                 sync_source
+               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', 1, ?, 'github')
                ON CONFLICT(slug) DO UPDATE SET
                  display_name = excluded.display_name,
                  description = excluded.description,
@@ -235,6 +238,7 @@ def build_sync_plan(
                  status = 'active',
                  is_public = 1,
                  sort_order = excluded.sort_order,
+                 sync_source = 'github',
                  updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')""",
             [
                 member_id, member.slug, text_value(data, "name", required=True),
